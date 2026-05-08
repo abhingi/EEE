@@ -1,0 +1,15 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #1f2937;
+  background: #f9fafb;
+}
+body { margin: 0; background: #f3f4f6; }
+.page { max-width: 900px; margin: 2rem auto; padding: 1rem; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1rem; margin-bottom: 1rem; }
+h1, h2 { color: #2563eb; }
+.form { display: grid; gap: .6rem; }
+input, select, button { padding: .65rem; border-radius: 8px; border: 1px solid #d1d5db; font-size: 1rem; }
+button { background: #3b82f6; color: white; border: none; cursor: pointer; }
+button:hover { background: #2563eb; }
+ul { padding-left: 1rem; }
+li { margin-bottom: .85rem; background: #f8fafc; padding: .6rem; border-radius: 8px; }

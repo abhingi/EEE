@@ -1,0 +1,46 @@
+openapi: 3.0.3
+info:
+  title: GPT-3 Animation API
+  version: 1.0.0
+servers:
+  - url: http://localhost:4000
+paths:
+  /api/health:
+    get:
+      summary: Health
+      responses:
+        '200':
+          description: OK
+  /api/animations:
+    get:
+      summary: List animations
+      responses:
+        '200':
+          description: List
+    post:
+      summary: Create animation
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnimationInput'
+      responses:
+        '201':
+          description: Created
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
+  schemas:
+    AnimationInput:
+      type: object
+      required: [title, prompt, style]
+      properties:
+        title: { type: string }
+        prompt: { type: string }
+        style: { type: string, enum: [cinematic, cartoon, anime] }
